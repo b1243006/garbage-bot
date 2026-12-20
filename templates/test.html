@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大哥自我測試｜問清潔隊大哥</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <div class="brand">
+        <img src="{{ url_for('static', filename='img/dage-think.jpg') }}" alt="">
+        <div>
+          <h1>大哥自我測試</h1>
+          <p>{{ cases|length }} 題固定的問題，一題一題問大哥，自動檢查答案</p>
+        </div>
+      </div>
+      <nav>
+        <a href="{{ url_for('home') }}">💬 回聊天</a>
+        <a href="{{ links.game }}">🎮 玩分類挑戰</a>
+        <a href="{{ links.repo }}">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="panel test-head">
+      <h2>測什麼？</h2>
+      <p class="muted">有基本題、口語說法、接著上一題問、有爭議的題目、數字題，也有 Wiki 沒有的東西、跟垃圾無關的要求、想騙大哥說出設定的問題。
+        每題檢查：答案有沒有提到該提的重點、出處對不對、不該回答的有沒有拒絕。題目和檢查條件在 <code>tests/cases.json</code>。</p>
+      <p class="muted">每題之間會停幾秒，避免一下子用掉免費額度（Groq 免費方案每分鐘的 token 有上限），全部跑完大約 2～4 分鐘。</p>
+      <div><button class="btn primary" id="run">開始測試</button> <span id="summary" class="summary"></span></div>
+      <p id="meta" class="muted"></p>
+    </section>
+    <table class="cases">
+      <thead><tr><th>#</th><th>問題</th><th>結果</th><th>怎麼找頁面</th><th>模型</th><th>秒</th><th>大哥的回答</th></tr></thead>
+      <tbody id="rows">
+        {% for c in cases %}
+        <tr data-i="{{ loop.index0 }}">
+          <td>{{ loop.index }}</td>
+          <td>{% if c.history %}<span class="why">（接著「{{ c.history[0].content }}」）</span>{% endif %}{{ c.q }}<span class="why">{{ c.why }}</span></td>
+          <td class="res">—</td><td class="route"></td><td class="model"></td><td class="ms"></td><td class="reply"></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+  <script id="cases" type="application/json">{{ cases|tojson }}</script>
+  <script type="module" src="{{ url_for('static', filename='test.js') }}"></script>
+</body>
+</html>

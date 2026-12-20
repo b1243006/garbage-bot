@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>問清潔隊大哥｜垃圾分類 LLM Wiki 聊天機器人</title>
+  <meta name="description" content="垃圾不知道怎麼丟？問巷口清潔隊大哥。答案只從垃圾分類 Wiki 來，每一點都附出處，也可以拍照問。">
+  <meta property="og:title" content="問清潔隊大哥">
+  <meta property="og:description" content="答案只從垃圾分類 Wiki 來，每一點都附出處。">
+  <meta property="og:image" content="{{ url_for('static', filename='img/sticker.jpg', _external=True) }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <div class="brand">
+        <img src="{{ url_for('static', filename='img/dage-ok.jpg') }}" alt="清潔隊大哥">
+        <div>
+          <h1>問清潔隊大哥</h1>
+          <p>答案只從垃圾分類 Wiki 來，每一點都附出處</p>
+        </div>
+      </div>
+      <nav>
+        <a href="{{ links.game }}">🎮 玩分類挑戰</a>
+        <a href="{{ links.wiki }}">📖 小百科</a>
+        <a href="{{ url_for('test_page') }}">🧪 自我測試</a>
+        <a href="{{ links.repo }}">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel chat" aria-label="跟大哥聊天">
+      <ol class="flow" id="flow" aria-label="大哥回答的流程">
+        <li data-step="1"><b>📒</b>翻目錄<small>index.md</small></li>
+        <li data-step="2"><b>🔎</b>挑頁面<small>程式比對／AI 挑</small></li>
+        <li data-step="3"><b>📄</b>讀頁面<small>最多 4 頁</small></li>
+        <li data-step="4"><b>💬</b>回答<small>附上出處</small></li>
+      </ol>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips">
+        {% for e in examples %}<button type="button">{{ e }}</button>{% endfor %}
+        <button type="button">電池可以丟垃圾車嗎？</button>
+        <button type="button">丟錯會罰多少錢？</button>
+        <button type="button">便當盒要洗到多乾淨？</button>
+      </div>
+      <form class="composer" id="form" autocomplete="off">
+        <button type="button" class="icon-btn" id="photo" title="拍照問大哥" aria-label="拍照問大哥">📷</button>
+        <input type="file" id="file" accept="image/*" capture="environment" hidden>
+        <input type="text" id="input" maxlength="200" placeholder="例如：手搖飲料杯怎麼丟？" aria-label="你的問題">
+        <button class="btn primary" id="send">問大哥</button>
+      </form>
+      <p class="note">各縣市規定可能不同，以當地清潔隊公告為準。大哥只回答 Wiki 裡有寫的內容。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel card">
+        <h2>大哥怎麼回答？</h2>
+        <ol class="steps">
+          <li>先翻 Wiki 的<b>目錄</b>（index.md，{{ pages }} 頁）。</li>
+          <li>程式先用物品名稱、別名、關鍵字<b>挑出相關頁面</b>；找不到把握的頁面，才請 AI 看目錄挑。</li>
+          <li>只把那幾頁的內容交給 AI。</li>
+          <li>AI 照那幾頁回答，每一點標上<b>出處</b>；Wiki 沒寫的就說沒寫。</li>
+        </ol>
+        <div class="status" id="status"><span class="dot"></span><span id="status-text">檢查大哥在不在…</span></div>
+      </div>
+      <div class="panel card">
+        <h2>也可以問這些</h2>
+        <div class="chip-list" id="more">
+          <button type="button">那珍珠呢？</button>
+          <button type="button">保麗龍可以回收嗎？</button>
+          <button type="button">炸過的油可以倒水槽嗎？</button>
+          <button type="button">發票可以回收嗎？</button>
+          <button type="button">瓦斯罐怎麼丟？</button>
+          <button type="button">舊手機要怎麼回收？</button>
+        </div>
+        <p>📷 拍照問：拍下手上的東西，大哥先猜是哪一樣，你確認了再告訴你怎麼丟。</p>
+      </div>
+      <div class="panel card">
+        <img class="sticker" src="{{ url_for('static', filename='img/sticker.jpg') }}" alt="清潔隊大哥貼圖：拆開來，丟對地方">
+      </div>
+    </aside>
+  </main>
+  <script type="module" src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
