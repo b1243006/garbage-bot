@@ -2,8 +2,8 @@
 
 垃圾不知道怎麼丟？問巷口的清潔隊大哥。大哥**只根據垃圾分類 Wiki 回答**，每一點都標出處；Wiki 沒寫的，就老實說沒寫。也可以拍照問。
 
-- 💬 網址：https://garbage-bot.onrender.com/
-- 🧪 自我測試頁：https://garbage-bot.onrender.com/test
+- 💬 網址：https://garbage-bot-6fqb.onrender.com/
+- 🧪 自我測試頁：https://garbage-bot-6fqb.onrender.com/test
 - 🎮 遊戲（裡面的「問大哥」就是連到這裡）：https://b1243006.github.io/garbage-game/
 
 > Render 免費方案沒人用 15 分鐘會睡著，第一次打開要等大約一分鐘。
